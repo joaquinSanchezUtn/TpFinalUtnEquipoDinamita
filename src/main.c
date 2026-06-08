@@ -549,10 +549,7 @@ static void menu_presentaciones(Estado *e) {
                 nueva.duracion = dur;
 
                 if (presentacion_modificar(&e->presentaciones, e->cant_presentaciones,
-                                           id, nueva,
-                                           e->artistas, e->cant_artistas,
-                                           e->escenarios, e->cant_escenarios,
-                                           &e->historial)) {
+                                           id, nueva, &e->historial)) {
                     guardar_presentaciones(e);
                     printf("  Presentacion modificada.\n");
                 } else {

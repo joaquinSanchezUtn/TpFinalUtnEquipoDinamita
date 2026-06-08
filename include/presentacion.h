@@ -50,10 +50,7 @@ int presentacion_alta(Presentacion **presentaciones, int cantidad, Presentacion 
 
 // Modifica la presentacion con el id dado. Retorna 1 si tuvo éxito, 0 en caso contrario.
 int presentacion_modificar(Presentacion **presentaciones, int cantidad, int id,
-                           Presentacion nueva,
-                           Artista *artistas, int cant_artistas,
-                           Escenario *escenarios, int cant_escenarios,
-                           Pila *historial);
+                           Presentacion nueva, Pila *historial);
 
 // Elimina la presentacion con el id dado. Retorna el nuevo tamaño o -1 si no encontró.
 int presentacion_baja(Presentacion **presentaciones, int cantidad, int id, Pila *historial);

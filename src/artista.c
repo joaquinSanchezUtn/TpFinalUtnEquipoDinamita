@@ -9,7 +9,7 @@
 #include <strings.h>
 #endif
 
-#define MSG_MAX 100
+#define MSG_MAX 200
 
 Artista artista_invalido(void) {
     Artista a;

@@ -107,10 +107,7 @@ int presentacion_alta(Presentacion **presentaciones, int cantidad, Presentacion 
 }
 
 int presentacion_modificar(Presentacion **presentaciones, int cantidad, int id,
-                           Presentacion nueva,
-                           Artista *artistas, int cant_artistas,
-                           Escenario *escenarios, int cant_escenarios,
-                           Pila *historial) {
+                           Presentacion nueva, Pila *historial) {
     int pos = -1;
     for (int i = 0; i < cantidad; i++) {
         if ((*presentaciones)[i].id == id) { pos = i; break; }
