@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include "artista.h"
 #include "escenario.h"
 #include "presentacion.h"
@@ -622,12 +623,21 @@ static void menu_presentaciones(Estado *e) {
     }
 }
 
+static void crear_directorio_data(void) {
+#ifdef _WIN32
+    mkdir("data");
+#else
+    mkdir("data", 0755);
+#endif
+}
+
 /* ── Main ── */
 
 int main(void) {
     Estado e = {0};
     pila_inicializar(&e.historial);
 
+    crear_directorio_data();
     cargar_artistas(&e);
     cargar_escenarios(&e);
     cargar_presentaciones(&e);
