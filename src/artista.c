@@ -3,6 +3,12 @@
 #include <string.h>
 #include "artista.h"
 
+#ifdef _MSC_VER
+#define strcasecmp _stricmp
+#else
+#include <strings.h>
+#endif
+
 #define MSG_MAX 100
 
 Artista artista_invalido(void) {

@@ -14,6 +14,6 @@ $(TARGET): $(OBJ)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	del /Q src\*.o $(TARGET).exe 2>nul || rm -f src/*.o $(TARGET)
+	rm -f src/*.o $(TARGET) $(TARGET).exe
 
 .PHONY: all clean

@@ -3,6 +3,12 @@
 #include <string.h>
 #include "escenario.h"
 
+#ifdef _MSC_VER
+#define strcasecmp _stricmp
+#else
+#include <strings.h>
+#endif
+
 #define MSG_MAX 100
 
 Escenario escenario_invalido(void) {
