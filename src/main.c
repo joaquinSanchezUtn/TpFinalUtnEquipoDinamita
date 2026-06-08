@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <sys/stat.h>
 #include "artista.h"
 #include "escenario.h"
@@ -169,6 +170,11 @@ static void exportar_listado(Estado *e) {
         pausar();
         return;
     }
+
+    time_t ahora = time(NULL);
+    char fecha_buf[64];
+    strftime(fecha_buf, sizeof(fecha_buf), "%Y-%m-%d %H:%M:%S", localtime(&ahora));
+    fprintf(f, "Exportado: %s\n\n", fecha_buf);
 
     switch (op) {
         case 1:
